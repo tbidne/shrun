@@ -1,5 +1,5 @@
 # build and test
-FROM arm64v8/alpine:3.21 AS build-stage
+FROM arm64v8/alpine:3.25 AS build-stage
 LABEL stage=build-stage
 
 ARG CABAL_PROJ
@@ -24,6 +24,7 @@ apk add --no-cache \
   bsd-compat-headers \
   gmp \
   gmp-dev \
+  gmp-static \
   libffi-dev \
   ncurses-dev \
   make \

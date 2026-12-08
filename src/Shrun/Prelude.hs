@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE MagicHash #-}
 
@@ -191,9 +192,17 @@ import Data.Monoid as X (Ap (Ap, getAp), Monoid (mconcat, mempty))
 import Data.Ord as X (Ord ((<), (<=), (>), (>=)), Ordering)
 import Data.Proxy as X (Proxy (Proxy))
 import Data.Semigroup as X (Semigroup (sconcat, (<>)))
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Data.Sequence as X (Seq ((:<|), (:|>)), data Empty)
+#else
 import Data.Sequence as X (Seq ((:<|), (:|>)), pattern Empty)
+#endif
 import Data.Sequence qualified as Seq
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Data.Sequence.NonEmpty as X (NESeq ((:<||), (:||>)), data IsEmpty)
+#else
 import Data.Sequence.NonEmpty as X (NESeq ((:<||), (:||>)), pattern IsEmpty)
+#endif
 import Data.Sequence.NonEmpty qualified as NESeq
 import Data.Set as X (Set)
 import Data.Singletons (SingI)
@@ -263,6 +272,7 @@ import Effects.FileSystem.HandleReader as X (MonadHandleReader)
 import Effects.FileSystem.HandleWriter as X
   ( LockedHandle,
     MonadHandleWriter (hClose, hFlush, openBinaryFile),
+    WriteStyle (WriteStyleAppend, WriteStyleWrite),
     hPutUtf8,
     liftLocked,
     withLockedFile,

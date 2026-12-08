@@ -36,8 +36,8 @@ instance Default FileMode where
 fileModeMeta :: (IsString a) => Tuple2 Bool (List a)
 fileModeMeta = (False, ["append", "rename", "write"])
 
-toIOMode :: FileMode -> Bool
+toIOMode :: FileMode -> WriteStyle
 toIOMode = \case
-  FileModeAppend -> True
-  FileModeRename -> False
-  FileModeWrite -> False
+  FileModeAppend -> WriteStyleAppend
+  FileModeRename -> WriteStyleWrite
+  FileModeWrite -> WriteStyleWrite

@@ -1,5 +1,0 @@
-import: cabal.project
-
-with-compiler: ghc-9.12.2
-
-allow-newer: hashable:base

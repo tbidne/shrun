@@ -83,20 +83,18 @@
       perSystem =
         { pkgs, system, ... }:
         let
-          ghc-version = "ghc9122";
+          ghc-version = "ghc9125";
           compiler = pkgs.haskell.packages."${ghc-version}".override {
             overrides =
               final: prev:
               {
-                Cabal-syntax_3_10_3_0 = hlib.doJailbreak prev.Cabal-syntax_3_10_3_0;
-                fourmolu = hlib.doJailbreak prev.fourmolu;
-                hspec-golden = hlib.doJailbreak prev.hspec-golden;
-                ormolu = hlib.doJailbreak prev.ormolu;
-                # TODO: Would be great to be able to remove this (when it's
-                # the default in nixpkgs) as overriding forces a rebuild of
-                # many packages, hence makes the dev shell slow.
-                optparse-applicative = prev.optparse-applicative_0_19_0_0;
-                stylish-haskell = hlib.doJailbreak prev.stylish-haskell;
+                nonempty-containers = (
+                  final.callHackageDirect {
+                    pkg = "nonempty-containers";
+                    ver = "0.4.0.0";
+                    sha256 = "sha256-PuT5vnfwHBjpJ+6JrK7T6N/bpbKnELWc52Goeuj+Ro0=";
+                  } { }
+                );
               }
               // nix-hs-utils.mkLibs inputs final [
                 "algebra-simple"
@@ -134,11 +132,6 @@
               name = "shrun";
               root = ./.;
 
-              devTools = [
-                (hlib.dontCheck compiler.cabal-fmt)
-                (hlib.dontCheck compiler.haskell-language-server)
-                pkgs.nixfmt-rfc-style
-              ];
               modifier =
                 drv:
                 drv.overrideAttrs (oldAttrs: {
